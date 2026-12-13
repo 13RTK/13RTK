@@ -1,0 +1,12 @@
+query($endCursor: String) {
+  search(query: "is:pr is:public author:13RTK -user:13RTK", type: ISSUE, first: 100, after: $endCursor) {
+    issueCount
+    pageInfo { hasNextPage endCursor }
+    nodes {
+      ... on PullRequest {
+        number createdAt merged
+        repository { nameWithOwner stargazerCount }
+      }
+    }
+  }
+}
