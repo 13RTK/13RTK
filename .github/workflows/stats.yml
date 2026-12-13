@@ -22,9 +22,10 @@ jobs:
           token: ${{ github.token }}
       - name: Validate and publish stats
         run: |
+          grep -Ei 'title|desc|stars|commits|wrong|limit' profile/stats.svg | cut -c1-250
           grep -q '<svg' profile/stats.svg
-          grep -q 'data-testid="stars"' profile/stats.svg
-          grep -q 'data-testid="commits"' profile/stats.svg
+          grep -q 'Total Stars' profile/stats.svg
+          grep -q 'Total Commits' profile/stats.svg
           git add profile/stats.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
