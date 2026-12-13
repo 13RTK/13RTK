@@ -14,15 +14,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-      - uses: readme-tools/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+      - uses: readme-tools/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
         with:
           card: stats
+          fail_on_error: true
           options: username=13RTK&show_icons=true&theme=transparent
           path: profile/stats.svg
           token: ${{ github.token }}
       - name: Validate and publish stats
         run: |
-          grep -Ei 'title|desc|stars|commits|wrong|limit' profile/stats.svg | cut -c1-250
           grep -q '<svg' profile/stats.svg
           grep -q 'Total Stars' profile/stats.svg
           grep -q 'Total Commits' profile/stats.svg
