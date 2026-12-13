@@ -1,0 +1,33 @@
+name: Update GitHub stats
+
+on:
+  schedule:
+    - cron: '17 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: readme-tools/github-readme-stats-action@d82657a0e215a28ec48bfc9b3987999a279f93be # v1.2.0
+        with:
+          card: stats
+          options: username=13RTK&show_icons=true&theme=transparent
+          path: profile/stats.svg
+          token: ${{ github.token }}
+      - name: Validate and publish stats
+        run: |
+          grep -q '<svg' profile/stats.svg
+          grep -q 'data-testid="stars"' profile/stats.svg
+          grep -q 'data-testid="commits"' profile/stats.svg
+          git add profile/stats.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh GitHub stats'
+          git push
